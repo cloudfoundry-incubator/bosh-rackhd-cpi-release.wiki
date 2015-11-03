@@ -7,7 +7,7 @@ In a terminal window, clone the Git repository for the OnRack CPI:
     git clone https://github.com/EMC-CMD/bosh-onrack-cpi-release.git
 
 
-### Add your credentials
+### Add your credentials to the project configuration
 In the ```config``` subdirectory, add a file called ```private.yml``` that contains credentials for your blobstore.
 
     cp /path/to/your/private.yml ./bosh-onrack-cpi-release/config/
