@@ -20,4 +20,4 @@ From the project's root directory, use ```bosh create``` to create the release:
 
 A release tarball named ```{release-name}-{release-version}.tgz``` appears in the project's root directory.
 
-If you are creating a release for the first time, you will be prompted for the ```{release-name}``` during execution. For example, if you enter ```onrack-cpi``` as the release name, the corresponding release tarball is named ```onrack-cpi-0+dev.1.tgz```.
+If you are creating a release for the first time, you will be prompted for the ```{release-name}``` during execution. For example, if you enter ```onrack-cpi``` as the release name, the corresponding release tarball is named ```onrack-cpi-0+dev.1.tgz```. The ```{release-version}``` string will increment automatically for subsequent builds.
