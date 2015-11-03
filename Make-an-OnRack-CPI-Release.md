@@ -6,10 +6,16 @@ In a terminal window, clone the Git repository:
 
     git clone https://github.com/EMC-CMD/bosh-onrack-cpi-release.git
 
+
+### Add your credentials
+In the ```config``` subdirectory, add a file called ```private.yml``` that contains credentials for your blobstore.
+
+    cp /path/to/your/private.yml ./config/
+
 ### Make a release
 From the project's root directory, use ```bosh create``` to create the release:
 
     cd ./bosh-onrack-cpi-release
     bosh create release --force --with-tarball
 
-A release named ```onrack-cpi-0+dev.{n}.tgz```, where ```{n}``` is the release version, appears in the project's root directory. For example, if you are creating a release for the first time, the file is named ```onrack-cpi-0+dev.1.tgz```.
+A release named ```onrack-cpi-0+dev.{n}.tgz``` appears in the project's root directory, where ```{n}``` is the version number. For example, if you are creating a release for the first time, the file is named ```onrack-cpi-0+dev.1.tgz```.
