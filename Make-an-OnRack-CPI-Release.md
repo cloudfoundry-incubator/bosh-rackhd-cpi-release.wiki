@@ -7,7 +7,7 @@ In a terminal, navigate to your desired project root, and clone the Git reposito
     git clone https://github.com/EMC-CMD/bosh-onrack-cpi-release.git
 
 ### Make a release
-Change directories into the project root directory, and use ```bosh create``` to create the release:
+From the project's root directory, use ```bosh create``` to create the release:
 
     cd ./bosh-onrack-cpi-release
     bosh create release --force --with-tarball
