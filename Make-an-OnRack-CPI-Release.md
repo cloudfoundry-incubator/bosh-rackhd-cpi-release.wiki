@@ -10,7 +10,7 @@ In a terminal window, clone the Git repository:
 ### Add your credentials
 In the ```config``` subdirectory, add a file called ```private.yml``` that contains credentials for your blobstore.
 
-    cp /path/to/your/private.yml ./config/
+    cp /path/to/your/private.yml ./bosh-onrack-cpi-release/config/
 
 ### Make a release
 From the project's root directory, use ```bosh create``` to create the release:
