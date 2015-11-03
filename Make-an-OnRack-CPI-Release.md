@@ -18,4 +18,6 @@ From the project's root directory, use ```bosh create``` to create the release:
     cd ./bosh-onrack-cpi-release
     bosh create release --force --with-tarball
 
-A release named ```onrack-cpi-0+dev.{n}.tgz``` appears in the project's root directory, where ```{n}``` is the version number. For example, if you are creating a release for the first time, the file is named ```onrack-cpi-0+dev.1.tgz```.
+A release tarball named ```{release-name}-{release-version}.tgz``` appears in the project's root directory.
+
+If you are creating a release for the first time, you will be prompted for the ```{release-name}``` during execution. For example, if you enter ```onrack-cpi``` as the release name, the tarball is named ```onrack-cpi-0+dev.1.tgz```.
