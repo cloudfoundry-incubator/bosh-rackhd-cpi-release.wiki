@@ -14,9 +14,11 @@ From the [BOSH website](http://bosh.io/), download a BOSH release tarball and a 
 #### Generate a public/private key pair
 Generate a key pair using ```ssh-keygen```.
 
-    $ ssh-keygen
+    $ ssh-keygen -f director-ssh-key -N ""
 
-The command will prompt you to name your keys. By default, the keys ```~/.ssh/id_rsa``` and ```~/.ssh/id_rsa.pub``` are created.
+The command creates a public key, `director-ssh-key.pub`, and a matching private key, ```director-ssh-key```, in your current directory. Move or copy the private key to the folder ```~/.ssh/```.
+
+You will use this key pair to access the machines that BOSH provisions for you.
 
 #### Create manifest
 In your project's root directory, copy the file ```director.yml.template``` to a new file called ```director.yml```.
