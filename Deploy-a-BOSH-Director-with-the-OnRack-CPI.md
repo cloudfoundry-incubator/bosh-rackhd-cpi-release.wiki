@@ -1,7 +1,7 @@
 ### Prerequisites
 First, follow the instructions for [making an OnRack CPI release](Make an OnRack CPI Release).
 
-In your project's root directory, make a folder called ```director```.
+In your project's root directory, make a directory called ```director```.
     $ cd /path/to/bosh-onrack-cpi-release 
     $ mkdir -p director
 
@@ -13,7 +13,6 @@ If you want to deploy to a virtual environment, follow the steps in the [Deploy 
 ### Deploy to a physical environment<a name="physical"></a>
 #### Create manifest
 
-Make a direc
 #### Deploy from manifest
 Use ```bosh-init``` to deploy the director to a physical environment.
     
