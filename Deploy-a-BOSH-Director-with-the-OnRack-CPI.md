@@ -12,7 +12,7 @@ If you have configured a physical network for deployment, follow the steps in th
 From the [BOSH website](http://bosh.io/), download a BOSH release tarball and a stemcell tarball that are compatible with your environment. (We've been testing against BOSH 219 and the OpenStack KVM stemcell.)
 
 #### Generate a public/private key pair
-To access the machines that BOSH provisions for you, you will need a public/private key pair.
+To access the machines that BOSH provisions for you via `ssh`, you will need to generate a valid public/private key pair.
 
 Generate a key pair using `ssh-keygen`.
 
