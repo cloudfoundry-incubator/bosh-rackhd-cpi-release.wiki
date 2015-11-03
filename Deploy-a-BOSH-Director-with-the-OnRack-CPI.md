@@ -1,5 +1,5 @@
 ### Prerequisites
-First, follow the instructions for [Make an OnRack CPI Release](making an OnRack CPI release).
+First, follow the instructions for [making an OnRack CPI release](Make an OnRack CPI Release).
 
 ### Deploy to a physical environment
 
