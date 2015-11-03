@@ -11,7 +11,7 @@ In a terminal window, clone the Git repository for the OnRack CPI:
 
 
 ### Add your credentials to the project configuration
-In the ```config``` subdirectory, add a file called ```private.yml```. The file should contain access credentials for your blobstore. For example, if you're using S3, your file might have the following contents.
+In the ```config``` subdirectory, add a file called ```private.yml``` that contains access credentials for your blobstore. For example, if you're using S3, your file might have the following contents.
 
 ```cat ./bosh-onrack-cpi-release/config/private.yml```:
 
