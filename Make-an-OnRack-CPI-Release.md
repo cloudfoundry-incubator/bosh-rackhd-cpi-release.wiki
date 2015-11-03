@@ -3,6 +3,7 @@ Follow the instructions in the BOSH documentation for [setting up the BOSH CLI.]
 
 ### Download the OnRack CPI
 Clone the Git repository:
+
     https://github.com/EMC-CMD/bosh-onrack-cpi-release.git
 
 ### Make a release
