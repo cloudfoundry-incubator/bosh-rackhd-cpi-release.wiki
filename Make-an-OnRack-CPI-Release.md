@@ -2,7 +2,7 @@
 Follow the instructions in the BOSH documentation for [setting up the BOSH CLI.](https://bosh.io/docs/bosh-cli.html)
 
 ### Download the OnRack CPI
-In a terminal, navigate to your desired project root, and clone the Git repository:
+In a terminal window, clone the Git repository:
 
     git clone https://github.com/EMC-CMD/bosh-onrack-cpi-release.git
 
