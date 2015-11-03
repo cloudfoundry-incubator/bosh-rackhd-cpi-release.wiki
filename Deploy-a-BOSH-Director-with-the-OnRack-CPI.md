@@ -35,7 +35,13 @@ Open the file in a text editor, and add information about your system to the inc
 * On line 16, specify the range of IPs on your network, e.g. `xxx.xxx.xxx.xxx/xx`
 * On line 17, specify the gateway IP of your network
 * On line 18, specify the director IP.
-* On line 24, specify your base64-encoded public key, i.e., the output of the command `base64 director-ssh-key.pub`
+* On line 24, specify your base64-encoded public key, i.e., the output of the command `base64 director-ssh-key.pub`.
+* On line 26, specify the path to your stemcell tarball.
+* On line 84, specify the IP address of your OnRack server.
+* On line 86, specify a URL of the form: `nats://nats:nats-password@${RACKHD_SERVER_IP}:4222`, where ${RACKHD_SERVER_IP} is the IP address of your OnRack server.
+* On line 90, specify a URL of the form: `http://${DIRECTOR_IP}:25250`, where ${DIRECTOR_IP} is the IP address of your director.
+* On line 96, specify a URL of the form: https://mbus:Pbc7ssdfh8w2@${DIRECTOR_IP}:6868, where ${DIRECTOR_IP} is the IP address of your director.
+* On line 100, specify the IP address of your OnRack server.
 
 #### Deploy from manifest
 Use `bosh-init` to deploy the director to a physical environment.
