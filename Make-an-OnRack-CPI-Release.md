@@ -1,6 +1,9 @@
 ### Set up the BOSH CLI
 Follow the instructions in the BOSH documentation for [setting up the BOSH CLI.](https://bosh.io/docs/bosh-cli.html)
 
+### Set up a blobstore
+In your cloud service provider, set up a blobstore for the artifacts required by the OnRack CPI. (At this time, the blobstore only needs to have ```golang```.)
+
 ### Download the OnRack CPI
 In a terminal window, clone the Git repository for the OnRack CPI:
 
@@ -8,9 +11,15 @@ In a terminal window, clone the Git repository for the OnRack CPI:
 
 
 ### Add your credentials to the project configuration
-In the ```config``` subdirectory, add a file called ```private.yml``` that contains credentials for your blobstore.
+In the ```config``` subdirectory, add a file called ```private.yml```. The file should contain access credentials for your blobstore. For example, if you're using S3, your file might have the following contents.
 
-    cp /path/to/your/private.yml ./bosh-onrack-cpi-release/config/
+```cat ./bosh-onrack-cpi-release/config/private.yml```:
+
+    blobstore:
+      s3:
+        access_key_id: {your_access_key}
+        bucket_name: {your_bucket_name}
+        secret_access_key: {your_secret_access_key}
 
 ### Make a release
 From the project's root directory, use ```bosh create``` to create the release:
