@@ -22,6 +22,7 @@ After prompting you for a passphrase, the command creates a public key, `directo
 
 #### Create manifest
 In your project's root directory, copy the file `director.yml.template` to a new file called `director.yml`.
+
     $ cd /path/to/bosh-onrack-cpi-release/manifests
     $ cp director.yml.template director.yml
 
