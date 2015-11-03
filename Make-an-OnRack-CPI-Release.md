@@ -2,4 +2,4 @@
 
 ### Download the OnRack CPI
 
-### Make the release
+### Make a release
