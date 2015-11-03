@@ -7,14 +7,13 @@ In your cloud service provider, set up a blobstore for the artifacts required by
 ### Download the OnRack CPI
 In a terminal window, clone the Git repository for the OnRack CPI:
 
-    git clone https://github.com/EMC-CMD/bosh-onrack-cpi-release.git
+    $ git clone https://github.com/EMC-CMD/bosh-onrack-cpi-release.git
 
 
 ### Add your credentials to the project configuration
 In the ```config``` subdirectory, add a file called ```private.yml``` that contains access credentials for your blobstore. For example, if you're using S3, your file might have the following contents.
 
-```cat ./bosh-onrack-cpi-release/config/private.yml```:
-
+    $ cat ./bosh-onrack-cpi-release/config/private.yml
     blobstore:
       s3:
         access_key_id: {your_access_key}
@@ -24,8 +23,8 @@ In the ```config``` subdirectory, add a file called ```private.yml``` that conta
 ### Make a release
 From the project's root directory, use ```bosh create``` to create the release:
 
-    cd ./bosh-onrack-cpi-release
-    bosh create release --force --with-tarball
+    $ cd ./bosh-onrack-cpi-release
+    $ bosh create release --force --with-tarball
 
 A release tarball named ```{release-name}-{release-version}.tgz``` appears in the project's root directory.
 
