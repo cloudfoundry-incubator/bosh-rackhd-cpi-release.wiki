@@ -27,14 +27,15 @@ In your project's root directory, copy the file `director.yml.template` to a new
     $ cp director.yml.template director.yml
 
 Open the file in a text editor, and add information about your system to the incomplete lines in the file:
-* Change line 1 to something else
-* Change line 3 to something else
-* Change line 6 to your OnRack CPI release name, e.g. `onrack-cpi`
-* Change line 7 to the path to your OnRack CPI release tarball.
-* Change line 8 to the path of your BOSH release tarball.
-* Change line 16 to the range of IPs on your network, e.g. `xxx.xxx.xxx.xxx/xx`
-* Change line 17 to the gateway IP of your network
-* Change line 18 to the director IP
+* On line 1, specify something else
+* On line 3, specify something else
+* On line 6, specify your OnRack CPI release name, e.g. `onrack-cpi`
+* On line 7, specify the path to your OnRack CPI release tarball.
+* On line 8, specify the path of your BOSH release tarball.
+* On line 16, specify the range of IPs on your network, e.g. `xxx.xxx.xxx.xxx/xx`
+* On line 17, specify the gateway IP of your network
+* On line 18, specify the director IP.
+* On line 24, specify your base64-encoded public key, i.e., the output of the command `base64 director-ssh-key.pub`
 
 #### Deploy from manifest
 Use `bosh-init` to deploy the director to a physical environment.
