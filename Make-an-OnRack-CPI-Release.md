@@ -7,3 +7,6 @@ Clone the Git repository:
     git clone https://github.com/EMC-CMD/bosh-onrack-cpi-release.git
 
 ### Make a release
+
+    cool hax
+
