@@ -1,7 +1,7 @@
-Welcome to the bosh-onrack-cpi-release wiki!
+Welcome to the bosh-rackhd-cpi-release wiki!
 
 I want to:
-* [Make an OnRack CPI Release](Make an OnRack CPI Release)
-* [Deploy a BOSH Director with the OnRack CPI](Deploy a BOSH Director with the OnRack CPI)
-* [Set up an OnRack server and OnRack nodes on a virtual environment](Set up an OnRack server and OnRack nodes on a virtual environment)
-* [Deploy a BOSH release on an OnRack node](Deploy a BOSH release on an OnRack node)
+* [Make an RackHD CPI Release](Make an RackHD CPI Release)
+* [Deploy a BOSH Director with the RackHD CPI](Deploy a BOSH Director with the RackHD CPI)
+* [Set up a RackHD server and RackHD nodes on a virtual environment](Set up a RackHD server and RackHD nodes on a virtual environment)
+* [Deploy a BOSH release on a RackHD node](Deploy a BOSH release on an RackHD node)
