@@ -16,16 +16,16 @@ In the ```config``` subdirectory, add a file called ```private.yml``` that conta
     $ cat ./bosh-rackhd-cpi-release/config/private.yml
     blobstore:
       s3:
-        access_key_id: {your_access_key}
+        access_key_id: {your_access_key_id}
         bucket_name: {your_bucket_name}
         secret_access_key: {your_secret_access_key}
 
 ### Make a release
-From the project's root directory, use ```bosh create``` to create the release:
+From the project's root directory, use `bosh create` to create the release:
 
     $ cd ./bosh-rackhd-cpi-release
     $ bosh create release --force --with-tarball
 
 A release tarball named ```{release-name}-{release-version}.tgz``` appears in the project's root directory.
 
-If you are creating a release for the first time, you will be prompted for the ```{release-name}``` during execution. For example, if you enter ```rackhd-cpi``` as the release name, the corresponding release tarball is named ```rackhd-cpi-0+dev.1.tgz```. The ```{release-version}``` string will increment automatically for subsequent builds.
+If you are creating a release for the first time, you will be prompted for the `{release-name}` during execution. For example, if you enter `rackhd-cpi` as the release name, the corresponding release tarball is named `rackhd-cpi-0+dev.1.tgz`. The `{release-version}` string will increment automatically for subsequent builds.
