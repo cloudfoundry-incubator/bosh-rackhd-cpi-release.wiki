@@ -22,7 +22,7 @@ After prompting you for a passphrase, the command creates a public key, director
 #### Create manifest
 
 In your project's root directory, create a new file called `redis.yml` and fill in your config:
---
+
 ```
 name: redis
 director_uuid: ${director uuid}
