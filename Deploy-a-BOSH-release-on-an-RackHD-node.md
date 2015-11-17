@@ -42,6 +42,18 @@ Open the file in a text editor, and add information about your system to the inc
 * On line 96, specify a URL of the form: `https://mbus:Pbc7ssdfh8w2@${DIRECTOR_IP}:6868`, where `${DIRECTOR_IP}` is the IP address of your director.
 * On line 100, specify the IP address of your RackHD server.
 
+#### Upload the stemcell
+
+    $ bosh upload stemcell ~/Downloads/bosh-stemcell-2131-vsphere-esxi-centos.tgz
+
+#### Upload the release
+
+    $ bosh upload release ~/Downloads/redis-bosh-release.tgz
+
+#### Add the deployment manifest
+
+    $ bosh deployment manifests/redis-job.yml
+
 #### Deploy from manifest
 Use `bosh-init` to deploy the director to a physical environment.
     
