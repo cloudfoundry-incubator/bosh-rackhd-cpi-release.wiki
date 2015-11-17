@@ -20,31 +20,65 @@ $ ssh-keygen -f director-ssh-key
 After prompting you for a passphrase, the command creates a public key, director-ssh-key.pub, and a matching private key, director-ssh-key, in your current directory. Later, if you want to log into provisioned machines on your network, you can specify the key explicitly with ssh -i /path/to/director-ssh-key ..., or you can configure a tool like ssh-agent to manage your keys for you.
 
 #### Create manifest
-In your project's root directory, copy the file `director.yml.template` to a new file called `director.yml`.
+In your project's root directory, create a new file called `redis.yml` and fill in your config:
+--
+name: redis
+director_uuid: ${director uuid}
 
-    $ cd /path/to/bosh-rackhd-cpi-release/manifests
-    $ cp director.yml.template director.yml
+releases:
+  - name: redis
+    version: latest
 
-Open the file in a text editor, and add information about your system to the incomplete lines in the file:
-* On line 1, specify something else
-* On line 3, specify something else
-* On line 6, specify your RackHD CPI release name, e.g. `rackhd-cpi`
-* On line 7, specify the path to your RackHD CPI release tarball.
-* On line 8, specify the path of your BOSH release tarball.
-* On line 16, specify the range of IPs on your network, e.g. `xxx.xxx.xxx.xxx/xx`
-* On line 17, specify the gateway IP of your network
-* On line 18, specify the director IP.
-* On line 24, specify your base64-encoded public key, i.e., the output of the command `base64 director-ssh-key.pub`.
-* On line 26, specify the path to your stemcell tarball.
-* On line 84, specify the IP address of your RackHD server.
-* On line 86, specify a URL of the form: `nats://nats:nats-password@${RACKHD_SERVER_IP}:4222`, where `${RACKHD_SERVER_IP}` is the IP address of your RackHD server.
-* On line 90, specify a URL of the form: `http://${DIRECTOR_IP}:25250`, where `${DIRECTOR_IP}` is the IP address of your director.
-* On line 96, specify a URL of the form: `https://mbus:Pbc7ssdfh8w2@${DIRECTOR_IP}:6868`, where `${DIRECTOR_IP}` is the IP address of your director.
-* On line 100, specify the IP address of your RackHD server.
+compilation:
+  workers: 1
+  network: default
+  reuse_compilation_vms: true
+  cloud_properties:
+    public_key: ${public key}
+
+update:
+  canaries: 1
+  canary_watch_time: 3000-90000
+  update_watch_time: 3000-90000
+  max_in_flight: 1
+
+networks:
+- name: default
+  type: manual
+  subnets:
+  - range: ${ip range}
+    reserved:
+      - ${director ip}
+    static: [${machine ip}]
+    gateway: ${gateway ip}
+
+resource_pools:
+  - name: common
+    network: default
+    size: 1
+    stemcell:
+      name: bosh-openstack-kvm-ubuntu-trusty-go_agent-raw
+      version: 3126
+    cloud_properties:
+      public_key: ${public key}
+jobs:
+  - name: redis
+    instances: 1
+    resource_pool: common
+    networks:
+      - name: default
+        type: manual
+        static_ips: [${machine-ip}]
+    templates:
+    - {name: redis, release: redis}
+    properties:
+      redis:
+        password: r3d!s
+        port: 6379
 
 #### Upload the stemcell
 
-    $ bosh upload stemcell ~/Downloads/bosh-stemcell-2131-vsphere-esxi-centos.tgz
+    $ bosh upload stemcell ~/Downloads/bosh-stemcell-3126-ubuntu-trusty-go_agent-raw.tgz
 
 #### Upload the release
 
@@ -52,7 +86,7 @@ Open the file in a text editor, and add information about your system to the inc
 
 #### Add the deployment manifest
 
-    $ bosh deployment manifests/redis-job.yml
+    $ bosh deployment manifests/redis.yml
 
 #### Deploy from manifest
 Use `bosh` to deploy the node to a physical environment.
