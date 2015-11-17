@@ -20,8 +20,10 @@ $ ssh-keygen -f director-ssh-key
 After prompting you for a passphrase, the command creates a public key, director-ssh-key.pub, and a matching private key, director-ssh-key, in your current directory. Later, if you want to log into provisioned machines on your network, you can specify the key explicitly with ssh -i /path/to/director-ssh-key ..., or you can configure a tool like ssh-agent to manage your keys for you.
 
 #### Create manifest
+
 In your project's root directory, create a new file called `redis.yml` and fill in your config:
 --
+```
 name: redis
 director_uuid: ${director uuid}
 
@@ -75,7 +77,7 @@ jobs:
       redis:
         password: r3d!s
         port: 6379
-
+```
 #### Upload the stemcell
 
     $ bosh upload stemcell ~/Downloads/bosh-stemcell-3126-ubuntu-trusty-go_agent-raw.tgz
