@@ -55,6 +55,6 @@ Open the file in a text editor, and add information about your system to the inc
     $ bosh deployment manifests/redis-job.yml
 
 #### Deploy from manifest
-Use `bosh-init` to deploy the director to a physical environment.
+Use `bosh` to deploy the node to a physical environment.
     
-    $ bosh-init deploy manifests/director.yml
+    $ bosh deploy
