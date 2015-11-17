@@ -19,7 +19,7 @@ To access the machines that BOSH provisions for you via ssh, you will need to ge
 $ ssh-keygen -f director-ssh-key
 After prompting you for a passphrase, the command creates a public key, director-ssh-key.pub, and a matching private key, director-ssh-key, in your current directory. Later, if you want to log into provisioned machines on your network, you can specify the key explicitly with ssh -i /path/to/director-ssh-key ..., or you can configure a tool like ssh-agent to manage your keys for you.
 
-#### Create manifest
+### Create manifest
 
 In your project's root directory, create a new file called `redis.yml` and fill in your config:
 
@@ -78,19 +78,20 @@ jobs:
         password: r3d!s
         port: 6379
 ```
-#### Upload the stemcell
+
+### Upload the stemcell
 
     $ bosh upload stemcell ~/Downloads/bosh-stemcell-3126-ubuntu-trusty-go_agent-raw.tgz
 
-#### Upload the release
+### Upload the release
 
     $ bosh upload release ~/Downloads/redis-bosh-release.tgz
 
-#### Add the deployment manifest
+### Add the deployment manifest
 
     $ bosh deployment manifests/redis.yml
 
-#### Deploy from manifest
+### Deploy from manifest
 Use `bosh` to deploy the node to a physical environment.
     
     $ bosh deploy
