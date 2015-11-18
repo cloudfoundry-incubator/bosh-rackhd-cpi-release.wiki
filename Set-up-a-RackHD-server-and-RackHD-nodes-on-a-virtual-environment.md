@@ -46,3 +46,9 @@ For each node:
   * Enable HW Virtualization. (node -> Manage -> Settings -> Edit -> Expose HW Virtualization)
   * Double-check that it has 4 CPUs.
 
+### Final checks
+
+Wait for the nodes to register themselves. You can use `watch` on the API:
+```
+watch 'curl http://${RACKHD_API_URI}:8080/api/1.1/nodes'
+```
