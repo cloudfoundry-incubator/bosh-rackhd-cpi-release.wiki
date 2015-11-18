@@ -52,7 +52,7 @@ Use `bosh-init` to deploy the director to a physical environment.
 
 1. vSphere and vCenter installed. 
 2. BOSH Director with vSphere CPI deployed. 
-3. RackHD Virtual Environment is setup. (see [Set up a RackHD server and RackHD nodes on a virtual environment])
+3. RackHD Virtual Environment is setup. (see [Set up a RackHD server and RackHD nodes on a virtual environment](here))
 
 #### Generate a public/private key pair
 To access the machines that BOSH provisions for you via `ssh`, you will need to generate a valid public/private key pair.
