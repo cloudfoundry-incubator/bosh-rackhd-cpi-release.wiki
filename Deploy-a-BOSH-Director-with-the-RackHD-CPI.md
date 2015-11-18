@@ -49,3 +49,23 @@ Use `bosh-init` to deploy the director to a physical environment.
     $ bosh-init deploy manifests/director.yml
 
 ### Deploy to a virtual environment<a name="virtual"></a>
+
+1. vSphere and vCenter installed. 
+2. BOSH Director with vSphere CPI deployed. 
+3. RackHD Virtual Environment is setup. (see )
+
+#### Generate a public/private key pair
+To access the machines that BOSH provisions for you via `ssh`, you will need to generate a valid public/private key pair.
+
+Generate a key pair using `ssh-keygen`.
+
+    $ ssh-keygen -f director-ssh-key
+
+After prompting you for a passphrase, the command creates a public key, `director-ssh-key.pub`, and a matching private key, `director-ssh-key`, in your current directory. Later, if you want to log into provisioned machines on your network, you can specify the key explicitly with `ssh -i /path/to/director-ssh-key ...`, or you can configure a tool like `ssh-agent` to manage your keys for you.
+
+#### Run script to set up director
+
+Once everything's ready to go, run the `setup-director.sh` script:
+```
+ci/tasks/setup-director.sh
+```
