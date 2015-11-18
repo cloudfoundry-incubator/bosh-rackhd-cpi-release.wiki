@@ -65,6 +65,15 @@ After prompting you for a passphrase, the command creates a public key, `directo
 
 #### Run script to set up director
 
+Set up these environment variables:
+`BOSH_VSPHERE_DIRECTOR` - IP Address of BOSH vSphere Director
+`BOSH_DIRECTOR_PUBLIC_IP` - Public IP Address of the Director that will be set up (ie. 10.10.10.215)
+`BOSH_DIRECTOR_PRIVATE_IP` - Private IP Address of the Director that will be set up (ie. 12.12.12.215)
+`BOSH_DIRECTOR_PUBLIC_KEY` - cat of the Public key file
+`RACKHD_API_URI` - IP Address of the RackHD Server
+`RACKHD_NETWORK` - Name of Private Network that the RackHD server and nodes are on. 
+`CPI_RELEASE_NAME` - Name of RackHD CPI Release (Empty to default)
+
 Once everything's ready to go, run the `setup-director.sh` script:
 ```
 ci/tasks/setup-director.sh
