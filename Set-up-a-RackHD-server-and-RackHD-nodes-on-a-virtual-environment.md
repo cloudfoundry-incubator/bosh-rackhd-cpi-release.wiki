@@ -1,0 +1,44 @@
+### Prerequisites
+
+1. Install VSphere and VCenter
+2. Download the VMWare Client plug-in
+3. Downlaod the images for HW simulation (nodes) and RackHD server
+
+### Add private network
+
+ESXi host -> Manage -> Networking -> Add Networking
+* Virtual Machine Port Group
+* Make new switch
+* Give it a cool name ("RackHD Network")
+
+This network should not be connected to any physical network adapter and should be completely isolated, used only by the RackHD server and the nodes.
+
+After the switch is created, edit the settings of the switch. In the Security tab, enable "Promiscuous mode." If this mode is not enabled, the RackHD server would not be able to detect nodes.
+
+### Check public network
+
+Should already be there. The default name of the public network created by vSphere is "VM Network."
+
+### Deploy a RackHD Server image
+
+From the server OVA Template.
+
+#### Change the machine name
+
+Open a console on the server. Run these commands to change the machine name to `stack11-ora`:
+```
+sudo /opt/onrack/bin/onrack-hostname stack11-ora
+sudo reboot
+```
+
+### Create nodes
+
+From the node OVA template, create as many nodes as you need.
+
+For each node:
+  * Connect the private network.
+  * Enable HW Virtualization. (node -> Manage -> Settings -> Edit -> Expose HW Virtualization)
+  * Double-check that it has 4 CPUs.
+
+### Enable RackHD API
+
