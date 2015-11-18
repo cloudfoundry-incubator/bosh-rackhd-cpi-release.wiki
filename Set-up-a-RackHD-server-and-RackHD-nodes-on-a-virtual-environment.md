@@ -57,10 +57,10 @@ watch 'curl http://${RACKHD_API_URI}:8080/api/1.1/nodes'
 
 #### Nested VM is not running in the node
 
-1. Check if Node has 4 CPU
-2. Check if Node has nested virtualization enabled
-3. Make sure `qemu` is running on each node, by doing something like `ps | grep qemu`.
+Confirm that the node:
+* Has 4 CPUs and nested HW virtualization enabled (required for the nested VM)
+* Is running the nested VM process `qemu` (try something like `ps | grep qemu`)
 
-#### Network does not have Promiscuous Mode enabled. 
+#### Nodes aren't automatically registering themselves
 
-Check the steps above to make sure the network you created is configured correctly.
+In addition to checking that the nested VM isn't runnning, check that your network is running in Promiscuous Mode (i.e., accepting all connections).
