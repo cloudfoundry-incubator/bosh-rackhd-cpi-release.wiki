@@ -34,8 +34,8 @@ sudo reboot
 #### Enable RackHD API
 
 * Go to `https://${IP_OF_RACKHD_SERVER}/rest/v1/api.html`
-* Under POST /__Internal__/MonorailAccess/{value}, type `Enable` and click "Try it out!"
-* Under GET /__Internal__/MonorailAccess, press "Try it out!" to confirm the Response Body is `"enable"`.
+* Under `POST /__Internal__/MonorailAccess/{value}`, type `Enable` and click "Try it out!"
+* Under `GET /__Internal__/MonorailAccess`, press "Try it out!" to confirm the Response Body is `"enable"`.
 
 ### Create nodes
 
