@@ -51,7 +51,7 @@ Use `bosh-init` to deploy the director to a physical environment.
 ### Deploy to a virtual environment<a name="virtual"></a>
 
 1. vSphere and vCenter installed. 
-2. BOSH Director with vSphere CPI deployed. 
+2. BOSH Director with vSphere CPI deployed. (Use bosh-init to deploy vSphere BOSH Director)
 3. RackHD Virtual Environment is setup. (see [here](Set up a RackHD server and RackHD nodes on a virtual environment).)
 
 #### Generate a public/private key pair
