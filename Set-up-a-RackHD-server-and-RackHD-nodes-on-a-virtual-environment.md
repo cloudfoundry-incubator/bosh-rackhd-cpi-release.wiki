@@ -31,6 +31,12 @@ sudo /opt/onrack/bin/onrack-hostname stack11-ora
 sudo reboot
 ```
 
+#### Enable RackHD API
+
+* Go to `https://${IP_OF_RACKHD_SERVER}/rest/v1/api.html`
+* Under POST /__Internal__/MonorailAccess/{value}, type `Enable` and click "Try it out!"
+* Under GET /__Internal__/MonorailAccess, press "Try it out!" to confirm the Response Body is `"enable"`.
+
 ### Create nodes
 
 From the node OVA template, create as many nodes as you need.
@@ -39,6 +45,4 @@ For each node:
   * Connect the private network.
   * Enable HW Virtualization. (node -> Manage -> Settings -> Edit -> Expose HW Virtualization)
   * Double-check that it has 4 CPUs.
-
-### Enable RackHD API
 
