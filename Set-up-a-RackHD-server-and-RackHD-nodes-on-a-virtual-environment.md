@@ -52,3 +52,15 @@ Wait for the nodes to register themselves. You can use `watch` on the API:
 ```
 watch 'curl http://${RACKHD_API_URI}:8080/api/1.1/nodes'
 ```
+
+### Troubleshooting
+
+#### Nested VM is not running in the node
+
+1. Check if Node has 4 CPU
+2. Check if Node has nested virtualization enabled
+3. Make sure `qemu` is running on each node, by doing something like `ps | grep qemu`.
+
+#### Network does not have Promiscuous Mode enabled. 
+
+Check the steps above to make sure the network you created is configured correctly.
