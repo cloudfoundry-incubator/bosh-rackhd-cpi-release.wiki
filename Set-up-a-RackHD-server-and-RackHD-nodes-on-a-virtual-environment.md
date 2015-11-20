@@ -43,7 +43,7 @@ From the node OVA template, create as many nodes as you need.
 
 For each node:
   * Connect the private network.
-  * Enable HW Virtualization. (node -> Manage -> Settings -> Edit -> Expose HW Virtualization)
+  * Enable HW Virtualization. (node -> Manage -> Settings -> Edit -> CPU -> Expose HW Virtualization)
   * Double-check that it has 4 CPUs.
 
 ### Final checks
