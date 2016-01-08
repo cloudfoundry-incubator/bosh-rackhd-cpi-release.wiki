@@ -23,21 +23,20 @@ If there is a `disk_cid` in the create_vm call, then the node with `disk.id` mus
 `VM_CID` must be specified. `cloud_properties` must contain `disk_location`. If size of disk specified by `disk_location` is less than the given size, error out.
 
 Steps:
-
+* Assume system disk is always on /dev/sda.
 * Look for `VM_CID` in all nodes
 * If `VM_CID` cannot be found, error out. 
+* If a disk is already on the VM, error out. 
+* Scan all disks from RackHD in the node, if no disk with enough capacity can be found, error out. 
+* Use the first disk that satisfy the requirement, get the location of the disk (ie. /dev/sdb) and store that in the metadata.
 * Generate GUID and add into metadata in RackHD node:
 
 ```
 bosh_cpi : {
-	vm_cid: â€œXXXâ€
+	vm_cid: "25892e17-80f6-415f-9c65-7395632f0223"
 	disks: [
-		"<disk_cid>": {
+		"e33898de-6302-4756-8f0c-5f6c5218e02e": {
 			disk_location: "/dev/sda3"
-			attached: false
-		},
-		"<disk_cid>": {
-			disk_location: "/dev/sdb"
 			attached: false
 		}
 	]
