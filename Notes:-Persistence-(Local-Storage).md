@@ -52,7 +52,7 @@ Set Agent Env with the disk location (ie. /dev/sdb).
 ### `detach_disk`
 Set `bosh_cpi.disks[<disk_cid>].attached = false`
 
-Set Agent Env with 
+Set Agent Env to remove persistent disk info
 
 ### `has_disk?`
 Scan all nodes to see if a disk with the Disk CID 
