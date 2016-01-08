@@ -80,4 +80,5 @@ Scan all attached disks attached to the VM
 4. System disk, swap and ephemeral disk are always on /dev/sda (partitioned to sda1, sda2, and sda3) 
 
 ## Open Question:
-1. Should we assume sdb is persistent_disk when creating VM? 
+1. Should we assume sdb is persistent_disk when creating VM? Or should we scan for disks inside the node? 
+  - If we scan, then CPI will need to talk to agent to set env on which disk to use. 
