@@ -1,0 +1,70 @@
+# Local Disk
+Each disk is a physical hard drive or partition. BOSH / RackHD CPI will not manage partition for user. User cannot change the size of a disk. 
+
+## Changes to CPI
+
+### `create_vm`
+VM_CID will be stored in metadata of RackHD as:
+
+```
+bosh_cpi : {
+	vm_cid: "XYZ"
+}
+```
+
+(RackHD CPI might already be storing VM CID in RackHD. We need to modify existing behavior.)
+
+When looking for a node, if there is already a disk on the node, the node cannot be selected. 
+
+If there is a `disk_cid` in the create_vm call, then the node with `disk.id` must be selected. If node with `disk.id` (`disk_locality`) cannot be found, the `create_vm` call errors out. 
+
+
+### `create_disk`
+`VM_CID` must be specified. `cloud_properties` must contain `disk_location`. If size of disk specified by `disk_location` is less than the given size, error out.
+
+Steps:
+
+* Look for `VM_CID` in all nodes
+* If `VM_CID` cannot be found, error out. 
+* Generate GUID and add into metadata in RackHD node:
+
+```
+bosh_cpi : {
+	vm_cid: â€œXXXâ€
+	disks: [
+		"<disk_cid>": {
+			disk_location: "/dev/sda3"
+			attached: false
+		},
+		"<disk_cid>": {
+			disk_location: "/dev/sdb"
+			attached: false
+		}
+	]
+}
+```
+
+### `attach_disk`
+Set `bosh_cpi.disks[<disk_cid>].attached = true`
+
+### `detach_disk`
+Set `bosh_cpi.disks[<disk_cid>].attached = false`
+
+### `has_disk?`
+Scan all nodes to see if a disk with the Disk CID 
+
+### `delete_disk`
+* Find by vm_id and disk_id
+* If not found, errors out
+* If disk is still attached, error out
+* Call `wipe_disk` in RackHD
+* Remove `bosh_cpi.disks[<disk_id>]`
+
+### `snapshot_disk`
+Not implemented error OR no op
+
+### `delete_snapshot`
+Not implemented OR no op
+
+### `get_disks`
+Scan all attached disks attached to the VM
