@@ -37,7 +37,7 @@ bosh_cpi : {
 		cid: "e33898de-6302-4756-8f0c-5f6c5218e02e"
 		location: "/dev/sdb"
 		attached: false
-	]
+	}
 }
 ```
 
