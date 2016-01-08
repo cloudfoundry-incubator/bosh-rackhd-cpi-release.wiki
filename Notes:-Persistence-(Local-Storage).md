@@ -47,8 +47,12 @@ bosh_cpi : {
 ### `attach_disk`
 Set `bosh_cpi.disks[<disk_cid>].attached = true`
 
+Set Agent Env with the disk location (ie. /dev/sdb).
+
 ### `detach_disk`
 Set `bosh_cpi.disks[<disk_cid>].attached = false`
+
+Set Agent Env with 
 
 ### `has_disk?`
 Scan all nodes to see if a disk with the Disk CID 
@@ -71,4 +75,5 @@ Scan all attached disks attached to the VM
 
 #### Open Questions:
 1. How does Agent know which path to mount the persistent disk from? 
+  - How does Agent look up disk path to mount from disk cid? 
 2. Can the user specify which disk to mount from the manifest? 
