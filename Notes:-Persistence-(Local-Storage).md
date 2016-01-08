@@ -19,47 +19,48 @@ bosh_cpi : {
 * If there is no persistent disk locality passed in, select node randomly and wipe data from all disk in node by RackHD before provisioning.
 
 ### `create_disk`
-`VM_CID` must be specified. `cloud_properties` must contain `disk_location`. If size of disk specified by `disk_location` is less than the given size, error out.
-
+`VM_CID` must be specified. 
 Steps:
 * Assume system disk is always on /dev/sda.
 * Look for `VM_CID` in all nodes
 * If `VM_CID` cannot be found, error out. 
 * If a disk is already on the VM, error out. 
 * Scan all disks from RackHD in the node, if no disk with enough capacity can be found, error out. 
+  - OR always assume sdb is persistent
 * Use the first disk that satisfy the requirement, get the location of the disk (ie. /dev/sdb) and store that in the metadata.
 * Generate GUID and add into metadata in RackHD node:
 
 ```
 bosh_cpi : {
 	vm_cid: "25892e17-80f6-415f-9c65-7395632f0223"
-	disks: [
-		"e33898de-6302-4756-8f0c-5f6c5218e02e": {
-			disk_location: "/dev/sda3"
-			attached: false
-		}
+	persistent_disk: {
+		cid: "e33898de-6302-4756-8f0c-5f6c5218e02e"
+		location: "/dev/sda3"
+		attached: false
 	]
 }
 ```
 
 ### `attach_disk`
-Set `bosh_cpi.disks[<disk_cid>].attached = true`
+Set `bosh_cpi.persistent_disk.attached = true`
 
 Set Agent Env with the disk location (ie. /dev/sdb). 
+OR always assume sdb is disk to avoid communication with Agent
 
 ### `detach_disk`
-Set `bosh_cpi.disks[<disk_cid>].attached = false`
+Set `bosh_cpi.persistent_disk.attached = false`
 
 Set Agent Env to remove persistent disk info
+OR always assume sdb is disk to avoid communication with Agent
 
 ### `has_disk?`
 Scan all nodes to see if a disk with the Disk CID 
 
 ### `delete_disk`
-* Find by vm_id and disk_id
+* Find by disk_id
 * If not found, errors out
 * If disk is still attached, error out
-* Remove `bosh_cpi.disks[<disk_id>]`
+* Remove `bosh_cpi.persistent_disk`
 
 ### `snapshot_disk`
 Not implemented error OR no op
@@ -76,3 +77,6 @@ Scan all attached disks attached to the VM
   - If CPI selects a node without enough capacity, it will error out at create_disk. 
 3. Migration is not supported. 
   - CPI will error out when user changes the size of persistent disk. 
+
+## Open Question:
+1. Should we assume sdb is persistent_disk when creating VM? 
