@@ -21,7 +21,7 @@ bosh_cpi : {
 ### `create_disk`
 `VM_CID` must be specified. 
 Steps:
-* Assume system disk is always on /dev/sda.
+* Assume system disk, swap and ephemeral disk are always on /dev/sda (partitioned to sda1, sda2, and sda3)
 * Look for `VM_CID` in all nodes
 * If `VM_CID` cannot be found, error out. 
 * If a disk is already on the VM, error out. 
@@ -35,7 +35,7 @@ bosh_cpi : {
 	vm_cid: "25892e17-80f6-415f-9c65-7395632f0223"
 	persistent_disk: {
 		cid: "e33898de-6302-4756-8f0c-5f6c5218e02e"
-		location: "/dev/sda3"
+		location: "/dev/sdb"
 		attached: false
 	]
 }
