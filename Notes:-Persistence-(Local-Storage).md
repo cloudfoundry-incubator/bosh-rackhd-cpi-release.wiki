@@ -70,7 +70,9 @@ Not implemented OR no op
 ### `get_disks`
 Scan all attached disks attached to the VM
 
-#### Open Questions:
-1. How does Agent know which path to mount the persistent disk from? 
-  - How does Agent look up disk path to mount from disk cid? 
-2. Can the user specify which disk to mount from the manifest? 
+## Assumptions
+1. When create_vm is called, we pick a random node that has no disk metadata. 
+2. User cannot pick which node / which disk to use. 
+  - If CPI selects a node without enough capacity, it will error out at create_disk. 
+3. Migration is not supported. 
+  - CPI will error out when user changes the size of persistent disk. 
