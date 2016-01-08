@@ -76,7 +76,8 @@ Scan all attached disks attached to the VM
 2. User cannot pick which node / which disk to use. 
   - If CPI selects a node without enough capacity, it will error out at create_disk. 
 3. Migration is not supported. 
-  - CPI will error out when user changes the size of persistent disk. 
+  - CPI will error out when user changes the size of persistent disk.
+4. System disk, swap and ephemeral disk are always on /dev/sda (partitioned to sda1, sda2, and sda3) 
 
 ## Open Question:
 1. Should we assume sdb is persistent_disk when creating VM? 
