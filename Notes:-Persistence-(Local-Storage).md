@@ -16,7 +16,7 @@ bosh_cpi : {
 
 * When looking for a node, if there is already a disk on the node, the node cannot be selected.
 * If there is a `disk_cid` in the create_vm call, then the node with `disk.id` must be selected. If node with `disk.id` (`disk_locality`) cannot be found, the `create_vm` call errors out. 
-* If there is no persistent disk locality passed in, wipe all disk by RackHD before provisioning.
+* If there is no persistent disk locality passed in, select node randomly and wipe data from all disk in node by RackHD before provisioning.
 
 ### `create_disk`
 `VM_CID` must be specified. `cloud_properties` must contain `disk_location`. If size of disk specified by `disk_location` is less than the given size, error out.
