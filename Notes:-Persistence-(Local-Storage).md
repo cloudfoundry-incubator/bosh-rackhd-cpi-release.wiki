@@ -12,12 +12,11 @@ bosh_cpi : {
 }
 ```
 
-(RackHD CPI might already be storing VM CID in RackHD. We need to modify existing behavior.)
+(RackHD CPI is already storing VM CID in RackHD. We need to modify existing behavior.)
 
-When looking for a node, if there is already a disk on the node, the node cannot be selected. 
-
-If there is a `disk_cid` in the create_vm call, then the node with `disk.id` must be selected. If node with `disk.id` (`disk_locality`) cannot be found, the `create_vm` call errors out. 
-
+* When looking for a node, if there is already a disk on the node, the node cannot be selected.
+* If there is a `disk_cid` in the create_vm call, then the node with `disk.id` must be selected. If node with `disk.id` (`disk_locality`) cannot be found, the `create_vm` call errors out. 
+* If there is no persistent disk locality passed in, wipe all disk by RackHD before provisioning.
 
 ### `create_disk`
 `VM_CID` must be specified. `cloud_properties` must contain `disk_location`. If size of disk specified by `disk_location` is less than the given size, error out.
@@ -46,7 +45,7 @@ bosh_cpi : {
 ### `attach_disk`
 Set `bosh_cpi.disks[<disk_cid>].attached = true`
 
-Set Agent Env with the disk location (ie. /dev/sdb).
+Set Agent Env with the disk location (ie. /dev/sdb). 
 
 ### `detach_disk`
 Set `bosh_cpi.disks[<disk_cid>].attached = false`
@@ -60,7 +59,6 @@ Scan all nodes to see if a disk with the Disk CID
 * Find by vm_id and disk_id
 * If not found, errors out
 * If disk is still attached, error out
-* Call `wipe_disk` in RackHD
 * Remove `bosh_cpi.disks[<disk_id>]`
 
 ### `snapshot_disk`
