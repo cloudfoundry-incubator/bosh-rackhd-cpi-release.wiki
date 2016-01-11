@@ -34,7 +34,7 @@ Steps:
 bosh_cpi : {
 	vm_cid: "25892e17-80f6-415f-9c65-7395632f0223"
 	persistent_disk: {
-		cid: "e33898de-6302-4756-8f0c-5f6c5218e02e"
+		disk_cid: "e33898de-6302-4756-8f0c-5f6c5218e02e"
 		location: "/dev/sdb"
 		attached: false
 	}
