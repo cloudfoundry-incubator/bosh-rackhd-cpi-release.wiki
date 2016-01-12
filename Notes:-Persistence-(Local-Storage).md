@@ -16,28 +16,27 @@ bosh_cpi : {
 
 * When looking for a node, if there is already a disk on the node, the node cannot be selected.
 * If there is a `disk_cid` in the create_vm call, then the node with `disk.id` must be selected. If node with `disk.id` (`disk_locality`) cannot be found, the `create_vm` call errors out. 
-* If there is no persistent disk locality passed in, select node randomly and wipe data from all disk in node by RackHD before provisioning.
+* If there is no persistent disk locality passed in, select node randomly and wipe data from SDB (if there is one) in node by RackHD before provisioning.
 
 ### `create_disk`
-`VM_CID` must be specified. 
+`VM_CID` may or may not be specified. If `VM_CID` is specified, look up node based on `VM_CID`. If `VM_CID` is not specified, choose node randomly. 
 Steps:
 * Assume system disk, swap and ephemeral disk are always on /dev/sda (partitioned to sda1, sda2, and sda3)
-* Look for `VM_CID` in all nodes
-* If `VM_CID` cannot be found, error out. 
+* Assume persistent disk is always on /dev/sdb
+if `VM_CID` is specified
+* choose node based on `VM_CID`
 * If a disk is already on the VM, error out. 
-* Scan all disks from RackHD in the node, if no disk with enough capacity can be found, error out. 
-  - OR always assume sdb is persistent
-* Use the first disk that satisfy the requirement, get the location of the disk (ie. /dev/sdb) and store that in the metadata.
+if `VM_CID` is not specified
+* choose node without `DISK` and `VM_CID` randomly
+
 * Generate GUID and add into metadata in RackHD node:
 
 ```
-bosh_cpi : {
-	vm_cid: "25892e17-80f6-415f-9c65-7395632f0223"
-	persistent_disk: {
-		disk_cid: "e33898de-6302-4756-8f0c-5f6c5218e02e"
-		location: "/dev/sdb"
-		attached: false
-	}
+cid: "25892e17-80f6-415f-9c65-7395632f0223"
+persistent_disk: {
+	disk_cid: "e33898de-6302-4756-8f0c-5f6c5218e02e"
+	location: "/dev/sdb"
+	attached: false
 }
 ```
 
