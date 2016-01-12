@@ -9,4 +9,4 @@ I want to:
 * [Installation instructions](Installation instructions)
 
 ##Notes
-* [Notes:-Persistence-(Local-Storage)](Notes: Persistence (Local Storage))
+* [Notes: Persistence (Local Storage)](https://github.com/EMC-CMD/bosh-rackhd-cpi-release/wiki/Notes:-Persistence-(Local-Storage))
