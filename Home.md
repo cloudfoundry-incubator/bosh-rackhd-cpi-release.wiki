@@ -9,4 +9,4 @@ I want to:
 * [Installation instructions](Installation instructions)
 
 ##Notes
- * [Notes:-Persistence-(Local-Storage)]
+* [Notes:-Persistence-(Local-Storage)]
