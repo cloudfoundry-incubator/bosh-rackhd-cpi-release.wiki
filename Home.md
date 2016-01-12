@@ -7,3 +7,6 @@ I want to:
 * [Deploy a BOSH release on a RackHD node](Deploy a BOSH release on an RackHD node)
 * [Run manual RackHD APIs](Run manual RackHD APIs)
 * [Installation instructions](Installation instructions)
+
+##Notes
+ * [Notes: Persistence (Local Storage)]
