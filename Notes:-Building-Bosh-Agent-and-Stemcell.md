@@ -3,7 +3,7 @@
 https://github.com/cloudfoundry/bosh/blob/master/bosh-stemcell/README.md
 ```
 
-To Compile Agent:
+###To Compile Agent:
 1. Go into the bosh-agent directory
 ```
 ~/workspace/bosh/go/src/github.com/cloudfoundry/bosh-agent
