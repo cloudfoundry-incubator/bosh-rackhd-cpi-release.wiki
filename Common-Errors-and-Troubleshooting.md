@@ -1,0 +1,2 @@
+### Bosh deploy fails with `disk_cid unique`
+This error occurs because there is already a disk_cid in the Bosh database. Since the RackHD CPI uses the RackHD node ID as the Disk CID, if the user has manually remove the disk CID from RackHD metadata, this error would occur. 
