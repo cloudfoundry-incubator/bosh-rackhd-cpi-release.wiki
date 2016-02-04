@@ -129,3 +129,9 @@ BAR
 1. `cd src/github.com/rackhd/rackhd-cpi/`
 1. Set variable `export RACKHD_API_URI=rackhd.server.ip`
 1. Run tests with `ginkgo -r`
+
+### Running a specific test
+
+You can run a specific suite by `cd`ing into that subdirectory (e.g. `cd rackhd-api/`) of the project and running `ginkgo -r`.
+
+You can change a test's expectation to use `FIt()` to focus the test so it is the only case that runs inside that suite.
