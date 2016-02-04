@@ -115,4 +115,16 @@ redis> set FOO BAR
 OK
 redis> get FOO
 BAR
-```  
+```
+
+## Running Tests
+
+1. [Download and install Go](https://golang.org/dl/)
+1. [Install direnv](https://github.com/direnv/direnv)
+1. Clone this project
+1. `cd bosh-rackhd-cpi-release`
+1. Allow direnv to load this `.envrc`
+1. Install the ginkgo CLI `go get github.com/onsi/ginkgo/ginkgo`
+1. Install the matcher library `go get github.com/onsi/gomega`
+1. `cd src/github.com/rackhd/rackhd-cpi/`
+1. Run tests with `ginkgo -r`
