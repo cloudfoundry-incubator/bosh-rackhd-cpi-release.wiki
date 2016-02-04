@@ -6,7 +6,7 @@ I want to:
 * [Set up a RackHD server and RackHD nodes on a virtual environment](Set up a RackHD server and RackHD nodes on a virtual environment)
 * [Deploy a BOSH release on a RackHD node](Deploy a BOSH release on an RackHD node)
 * [Run manual RackHD APIs](Run manual RackHD APIs)
-* [Get started developing RackHD](Installation instructions)
+* [Get started developing](Get started developing)
 
 ##Notes
 * [Notes: Persistence (Local Storage)](https://github.com/EMC-CMD/bosh-rackhd-cpi-release/wiki/Notes:-Persistence-(Local-Storage))
