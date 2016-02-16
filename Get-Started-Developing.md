@@ -94,7 +94,7 @@ cloud_provider:
 
   properties:
     rackhd-cpi:
-      apiserver: "RACKHD_SERVER_IP"
+      apiserver: "RACKHD_SERVER_URL"
       agent:
         mbus: "https://mbus:mbus-password@0.0.0.0:6868"
         blobstore:
@@ -127,7 +127,7 @@ BAR
 1. Install the ginkgo CLI `go get github.com/onsi/ginkgo/ginkgo`
 1. Install the matcher library `go get github.com/onsi/gomega`
 1. `cd src/github.com/rackhd/rackhd-cpi/`
-1. Set variable `export RACKHD_API_URI=rackhd.server.ip`
+1. Set variable `export RACKHD_API_URL=http://rackhd.server.ip:port`
 1. Run tests with `ginkgo -r`
 
 ### Running a specific test
