@@ -7,6 +7,7 @@ I want to:
 * [Deploy a BOSH release on a RackHD node](Deploy a BOSH release on an RackHD node)
 * [Run manual RackHD APIs](Run manual RackHD APIs)
 * [Get started developing](Get started developing)
+* [Make a PR to bosh-agent](Make a PR to bosh-agent)
 
 ##Notes
 * [Notes: Persistence (Local Storage)](https://github.com/EMC-CMD/bosh-rackhd-cpi-release/wiki/Notes:-Persistence-(Local-Storage))
