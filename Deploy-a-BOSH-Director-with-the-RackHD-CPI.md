@@ -1,5 +1,5 @@
 ### Prerequisites
-First, follow the instructions for [making a RackHD CPI release](Make a RackHD CPI Release).
+First, follow the instructions for [making a RackHD CPI release](https://github.com/cloudfoundry-incubator/bosh-rackhd-cpi-release/wiki/Make%20an%20RackHD%20CPI%20Release).
 
 To complete deployment, your workstation (the computer that you created the RackHD release on) needs network access to two machines: an available RackHD node, onto which the BOSH director will be deployed, and the RackHD server.
 
