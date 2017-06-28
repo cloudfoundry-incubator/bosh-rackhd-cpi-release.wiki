@@ -1,13 +1,10 @@
 Welcome to the bosh-rackhd-cpi-release wiki!
 
 I want to:
-* [Make an RackHD CPI Release](Make an RackHD CPI Release)
-* [Deploy a BOSH Director with the RackHD CPI](Deploy a BOSH Director with the RackHD CPI)
-* [Set up a RackHD server and RackHD nodes on a virtual environment](Set up a RackHD server and RackHD nodes on a virtual environment)
-* [Deploy a BOSH release on a RackHD node](Deploy a BOSH release on an RackHD node)
-* [Run manual RackHD APIs](Run manual RackHD APIs)
-* [Get started developing](Get started developing)
+* [Make a RackHD CPI Release](https://github.com/cloudfoundry-incubator/bosh-rackhd-cpi-release/wiki/Make-an-RackHD-CPI-Release)
+* [Deploy a BOSH Director with the RackHD CPI](https://github.com/cloudfoundry-incubator/bosh-rackhd-cpi-release/wiki/Deploy-a-BOSH-Director-with-the-RackHD-CPI)
+* [Set up a RackHD server and RackHD nodes on a virtual environment](https://github.com/cloudfoundry-incubator/bosh-rackhd-cpi-release/wiki/Set-up-a-RackHD-server-and-RackHD-nodes-on-a-virtual-environment)
+* [Deploy a BOSH release on a RackHD node](https://github.com/cloudfoundry-incubator/bosh-rackhd-cpi-release/wiki/Deploy-a-BOSH-release-on-an-RackHD-node)
+* [Run manual RackHD APIs](https://github.com/cloudfoundry-incubator/bosh-rackhd-cpi-release/wiki/Run-manual-RackHD-APIs)
+* [Get started developing](https://github.com/cloudfoundry-incubator/bosh-rackhd-cpi-release/wiki/Get-Started-Developing)
 * [Make a PR to bosh-agent](Make a PR to bosh-agent)
-
-##Notes
-* [Notes: Persistence (Local Storage)](https://github.com/EMC-CMD/bosh-rackhd-cpi-release/wiki/Notes:-Persistence-(Local-Storage))
