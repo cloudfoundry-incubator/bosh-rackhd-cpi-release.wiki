@@ -75,7 +75,7 @@ jobs:
     - {name: redis, release: redis}
     properties:
       redis:
-        password: r3d!s
+        password: ${REDIS_PASSWORD}
         port: 6379
 ```
 
