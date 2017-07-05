@@ -6,4 +6,3 @@ I want to:
 * [Deploy a BOSH release on a RackHD node](https://github.com/cloudfoundry-incubator/bosh-rackhd-cpi-release/wiki/Deploy-a-BOSH-release-on-an-RackHD-node)
 * [Run manual RackHD APIs](https://github.com/cloudfoundry-incubator/bosh-rackhd-cpi-release/wiki/Run-manual-RackHD-APIs)
 * [Get started developing](https://github.com/cloudfoundry-incubator/bosh-rackhd-cpi-release/wiki/Get-Started-Developing)
-* [Deploy CloudFoundry on BareMetal machines](https://github.com/cloudfoundry-incubator/bosh-rackhd-cpi-release/wiki/Deploy-CloudFoundry-on-BareMetal-machines)
