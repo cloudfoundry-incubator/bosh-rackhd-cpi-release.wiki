@@ -84,19 +84,19 @@ jobs:
   - {name: redis, release: redis}
   properties:
     redis:
-      password: r3d!s
+      password: ${REDIS_PASSWORD}
       port: 6379
 
 cloud_provider:
   template: {name: rackhd-cpi, release: rackhd-cpi}
 
-  mbus: https://mbus:mbus-password@192.168.1.2:6868
+  mbus: https://mbus:${MBUS_PASSWORD}@192.168.1.2:6868
 
   properties:
     rackhd-cpi:
       apiserver: "RACKHD_SERVER_URL"
       agent:
-        mbus: "https://mbus:mbus-password@0.0.0.0:6868"
+        mbus: "https://mbus:${MBUS_PASSWORD}@0.0.0.0:6868"
         blobstore:
           provider: local
           options: {blobstore_path: /var/vcap/micro_bosh/data/cache}
