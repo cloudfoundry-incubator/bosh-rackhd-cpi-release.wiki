@@ -1,8 +1,8 @@
 ## Prerequisites
 
-First, follow the instructions for making a [RackHD CPI release](https://github.com/EMC-CMD/bosh-rackhd-cpi-release/wiki/Make%20an%20RackHD%20CPI%20Release).
+First, follow the instructions for making a [RackHD CPI release](https://github.com/cloudfoundry-incubator/bosh-rackhd-cpi-release/wiki/Make%20an%20RackHD%20CPI%20Release).
 
-Then, follow the instructions for deploying a [BOSH Director](https://github.com/EMC-CMD/bosh-rackhd-cpi-release/wiki/Deploy%20a%20BOSH%20Director%20with%20the%20RackHD%20CPI).
+Then, follow the instructions for deploying a [BOSH Director](https://github.com/cloudfoundry-incubator/bosh-rackhd-cpi-release/wiki/Deploy%20a%20BOSH%20Director%20with%20the%20RackHD%20CPI).
 
 ## Deploy to a physical environment
 
